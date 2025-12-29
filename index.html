@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Knife Hit — Professional Edition</title>
+    <meta name="description" content="Test your precision and timing in Knife Hit — a fast-paced arcade challenge with bosses, apples, and custom knives." />
+    <meta name="theme-color" content="#111111" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Knife Hit — Professional Edition" />
+    <meta property="og:description" content="Master your aim, defeat rotating bosses, and unlock stylish knives." />
+    <meta property="og:type" content="game" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main id="app">
+
+        <!-- ================= START SCREEN ================= -->
+        <section id="startScreen" class="screen" role="region" aria-labelledby="gameTitle">
+            <div class="start-container">
+
+                <header>
+                    <h1 id="gameTitle" class="game-title">KNIFE HIT</h1>
+                    <p class="game-subtitle">
+                        Choose your weapon and master the challenge
+                    </p>
+                </header>
+
+                <!-- Knife Selection -->
+                <section class="knife-selection" aria-label="Knife Selection">
+                    <h2>Select Your Knife</h2>
+
+                    <div class="knife-grid" role="list">
+                        <button class="knife-card active" data-knife="classic" role="listitem" aria-pressed="true">
+                            <span class="knife-preview classic-knife"></span>
+                            <span>Classic</span>
+                        </button>
+
+                        <button class="knife-card" data-knife="red" role="listitem">
+                            <span class="knife-preview red-knife"></span>
+                            <span>Crimson</span>
+                        </button>
+
+                        <button class="knife-card" data-knife="gold" role="listitem">
+                            <span class="knife-preview gold-knife"></span>
+                            <span>Golden</span>
+                        </button>
+
+                        <button class="knife-card" data-knife="blue" role="listitem">
+                            <span class="knife-preview blue-knife"></span>
+                            <span>Ice</span>
+                        </button>
+
+                        <button class="knife-card" data-knife="rainbow" role="listitem">
+                            <span class="knife-preview rainbow-knife"></span>
+                            <span>Rainbow</span>
+                        </button>
+
+                        <button class="knife-card" data-knife="dark" role="listitem">
+                            <span class="knife-preview dark-knife"></span>
+                            <span>Shadow</span>
+                        </button>
+                    </div>
+                </section>
+
+                <button id="startBtn" class="btn-large" aria-label="Start Game">
+                    Start Game
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= GAME SCREEN ================= -->
+        <section id="gameScreen" class="screen hidden" role="region" aria-label="Game Screen">
+            <div class="game-container">
+
+                <!-- Header -->
+                <header class="header">
+                    <div class="score-container">
+                        <span class="label">Score</span>
+                        <span id="score" class="value" aria-live="polite">0</span>
+                    </div>
+
+                    <div class="level-container">
+                        <span class="label">Level</span>
+                        <span id="level" class="value" aria-live="polite">1</span>
+                    </div>
+                </header>
+
+                <!-- Canvas -->
+                <canvas id="gameCanvas" aria-label="Knife Hit game canvas">
+                    Your browser does not support the HTML5 canvas.
+                </canvas>
+
+                <!-- Knives Remaining -->
+                <div class="knives-remaining" aria-label="Remaining Knives">
+                    <div class="knife-icons" id="knifeIcons"></div>
+                </div>
+
+                <!-- Instructions -->
+                <footer class="instructions">
+                    <p><strong>Click</strong> or press <strong>SPACE</strong> to throw knives</p>
+                    <p>Avoid hitting existing knives</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ================= GAME OVER ================= -->
+        <section id="gameOver" class="screen hidden" role="dialog" aria-labelledby="gameOverTitle">
+            <div class="game-over-container">
+                <h1 id="gameOverTitle">Game Over</h1>
+
+                <div class="final-stats">
+                    <p>Final Score: <strong id="finalScore">0</strong></p>
+                    <p>Level Reached: <strong id="finalLevel">1</strong></p>
+                </div>
+
+                <div class="button-group">
+                    <button id="restartBtn" class="btn-large">Play Again</button>
+                    <button id="menuBtn" class="btn-secondary">Main Menu</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="game.js" defer></script>
+</body>
+</html>
